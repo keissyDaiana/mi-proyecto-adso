@@ -1,3 +1,4 @@
+// server/src/middlewares/errorHandler.js
 import { STATUS_CODES } from 'node:http';
 
 /**
