@@ -1,0 +1,23 @@
+info:
+  name: 14 · Filtrar servicios
+  type: http
+  seq: 14
+
+http:
+  method: GET
+  url: "{{localpoliglot}}/api/contents?type=service&active=true"
+  params:
+    - name: type
+      value: service
+      type: query
+    - name: active
+      value: "true"
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
