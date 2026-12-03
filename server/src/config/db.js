@@ -1,6 +1,7 @@
 // server/src/config/db.js
 import pg from 'pg';
 import mongoose from 'mongoose';
+import dns from 'node:dns';
 import { config } from './environment.js';
 
 const { Pool } = pg;
@@ -62,6 +63,9 @@ export async function connectDatabases() {
     // B. Inicialización de MongoDB Atlas vía Mongoose
     try {
         const start = Date.now();
+        if (config.mongo.uri.startsWith('mongodb+srv://')) {
+            dns.setServers(['1.1.1.1', '8.8.8.8']);
+        }
         await mongoose.connect(config.mongo.uri, { serverSelectionTimeoutMS: 5000 });
         const latency = Date.now() - start;
         console.log(`✅ [MongoDB Atlas Conectado] Base: "${mongoose.connection.name}" | Latencia: ${latency}ms`);
