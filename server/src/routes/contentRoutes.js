@@ -1,4 +1,3 @@
-// server/src/routes/contentRoutes.js
 import { Router } from 'express';
 import { asyncHandler } from '../middlewares/asyncHandler.js';
 import { getPublishedContents } from '../controllers/contentController.js';
