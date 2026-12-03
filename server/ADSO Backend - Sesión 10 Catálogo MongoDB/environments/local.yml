@@ -1,0 +1,8 @@
+name: local
+variables:
+  - name: catalogo
+    value: http://localhost:3000
+  - name: contentId
+    value: 6b10c85fe43219236830c1b7
+  - name: baseUrl
+    value: http://localhost:3000
