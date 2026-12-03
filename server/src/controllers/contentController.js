@@ -112,10 +112,17 @@ export async function updateContent(req, res) {
   }
 
   // doc.set + doc.save ejecuta TODAS las validaciones del esquema y actualiza updatedAt
-  doc.set(pickEditable(req.body));
+  const editable = pickEditable(req.body);
+  doc.set(editable);
   await doc.save();
 
-  res.json({ success: true, data: doc.toObject({ versionKey: false }) });
+  const saved = doc.toObject({ versionKey: false });
+  const data = { _id: saved._id };
+  for (const field of Object.keys(editable)) {
+    if (Object.hasOwn(saved, field)) data[field] = saved[field];
+  }
+
+  res.json({ success: true, data });
 }
 
 /**
